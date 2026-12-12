@@ -14,6 +14,6 @@ jobs:
         env:
           MIRROR_PAT: ${{ secrets.MIRROR_PAT }}
         run: |
-          git clone --mirror https://tangled.org RoundRune.git
+          git clone --mirror https://tangled.org/nightotter00.tngl.sh/RoundRune
           cd RoundRune.git
           git push --mirror https://x-access-token:${MIRROR_PAT}@https://github.com
