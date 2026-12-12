@@ -1,0 +1,19 @@
+name: Sync RoundRune from Tangled
+
+on:
+  schedule:
+    # Esegue la sincronizzazione ogni 6 ore
+    - cron: '0 */6 * * *'
+  workflow_dispatch: # Permette di avviarlo manualmente
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror RoundRune to GitHub
+        env:
+          MIRROR_PAT: ${{ secrets.MIRROR_PAT }}
+        run: |
+          git clone --mirror https://tangled.org RoundRune.git
+          cd RoundRune.git
+          git push --mirror https://x-access-token:${MIRROR_PAT}@https://github.com
